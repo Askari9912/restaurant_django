@@ -1,0 +1,17 @@
+{% extends "restaurant/base.html" %}
+
+{% block title %}Table {{ table.numero }}{% endblock %}
+
+{% block content %}
+    <h1>Table n°{{ table.numero }}</h1>
+    <p><strong>Places :</strong> {{ table.places }}</p>
+    <p><strong>État actuel :</strong> {{ table.get_etat_display }}</p>
+    <p><small>Dernière mise à jour : {{ table.mise_a_jour }}</small></p>
+
+    <h2>Changer l'état</h2>
+    <a class="btn" href="{% url 'changer_etat' table.id 'reserver' %}">Réserver</a>
+    <a class="btn" href="{% url 'changer_etat' table.id 'occuper' %}">Occuper</a>
+    <a class="btn" href="{% url 'changer_etat' table.id 'liberer' %}">Libérer (à nettoyer)</a>
+    <a class="btn" href="{% url 'changer_etat' table.id 'nettoyer' %}">Nettoyer → Libre</a>
+    <a class="btn" href="{% url 'changer_etat' table.id 'hors_service' %}">Hors service</a>
+{% endblock %}

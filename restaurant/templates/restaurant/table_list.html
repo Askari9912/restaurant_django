@@ -1,0 +1,18 @@
+{% extends "restaurant/base.html" %}
+
+{% block title %}Liste des tables{% endblock %}
+
+{% block content %}
+    <h1>🍽️ Tables du restaurant</h1>
+
+    {% for table in tables %}
+        <div class="card">
+            <strong>
+                <a href="{% url 'detail_table' table.id %}">Table n°{{ table.numero }}</a>
+            </strong>
+            — {{ table.places }} places — <em>{{ table.get_etat_display }}</em>
+        </div>
+    {% empty %}
+        <p>Aucune table enregistrée. Ajoute-en depuis l'<a href="/admin/">admin</a>.</p>
+    {% endfor %}
+{% endblock %}

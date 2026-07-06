@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Restaurant{% endblock %}</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+        h1 { border-bottom: 2px solid #333; padding-bottom: .3rem; }
+        a { color: #0066cc; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .card { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin: .5rem 0; }
+        .btn { display: inline-block; padding: .4rem .8rem; border-radius: 6px;
+               background: #0066cc; color: white; margin: .2rem; }
+        .btn:hover { background: #004999; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <nav><a href="{% url 'liste_tables' %}">← Toutes les tables</a></nav>
+    {% block content %}{% endblock %}
+</body>
+</html>
